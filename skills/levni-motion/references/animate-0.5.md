@@ -59,7 +59,7 @@ In 0.4.0 only some procedural elements follow `t`. In 0.5.0 every element takes 
 
 Use at most two kinds of motion in one picture: one entrance for the headline, one loop for the mark. Everything moving reads as noise. When a scene has entrances the critic reads the settled picture at mid-loop.
 
-README banner: `bannerScene({ ..., motion: true })` then `animate(scene, 'banner.gif', { frames: 36, width: 800 })`, about 0.2 MB.
+README banner: `bannerScene({ ..., motion: true })` then `animate(scene, 'banner.gif', { frames: 36, width: 800 })`, about 0.25 MB.
 
 ## More outputs (0.5.0)
 
@@ -79,7 +79,7 @@ README banner: `bannerScene({ ..., motion: true })` then `animate(scene, 'banner
 
 ## Measured (Apple M4, 24 frames, 800 px wide)
 
-- README banner with motion: GIF 0.2 MB.
+- README banner with motion: GIF 0.25 MB.
 - Line art on paper: GIF 0.5 MB, WebP 0.4 MB, about 6 s.
 - ASCII globe: GIF 0.7 MB. Mesh gradient: GIF 1.4 MB, about 15 s.
 - `boil` changes every pixel each step, so it costs the most.
