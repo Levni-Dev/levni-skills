@@ -1,0 +1,6 @@
+{ "seed": 6, "finish": "soft", "background": "#14122B", "t": 0, "elements": [
+  { "type": "meshgrad", "x": 0, "y": 0, "w": 1200, "h": 673, "base": "#1B1745", "blur": 100, "drift": 0.12,
+    "stops": [{ "x": 0.2, "y": 0.3, "color": "#4B2FD6", "r": 0.6 }, { "x": 0.85, "y": 0.75, "color": "#FF3A44", "r": 0.45 }] },
+  { "type": "seal", "x": 600, "y": 336, "size": 420, "fill": "#D6E521", "color": "#1B1340", "text": "drawn by hand", "word": "loop", "spin": 1 },
+  { "type": "ringtext", "x": 600, "y": 336, "r": 262, "text": "same scene · same seed · same frame", "size": 17, "repeat": true, "sep": "·", "color": "#F3F1EA", "spin": -1 }
+] }

@@ -1,0 +1,8 @@
+{ "seed": 2, "canvas": [1280, 640], "finish": "soft", "background": "#14122B", "elements": [
+  { "type": "meshgrad", "x": 0, "y": 0, "w": 1280, "h": 640, "base": "#1B1745", "blur": 110,
+    "stops": [{ "x": 0.85, "y": 0.3, "color": "#4B2FD6", "r": 0.7 }, { "x": 0.95, "y": 0.9, "color": "#FF3A44", "r": 0.45 }],
+    "calm": [[0, 0, 0.55, 1]] },
+  { "type": "extrude3d", "name": "tulip", "x": 960, "y": 320, "size": 380, "rotate": [-14, -24, 4] },
+  { "type": "type", "text": "tinyqueue", "x": 80, "y": 230, "size": 96, "font": "black", "color": "#F3F1EA" },
+  { "type": "type", "text": "A small priority queue for JavaScript", "x": 80, "y": 360, "size": 30, "font": "grotesk", "weight": 400, "color": "#D6E521" }
+] }

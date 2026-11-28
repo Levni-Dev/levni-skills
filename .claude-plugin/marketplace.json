@@ -1,0 +1,19 @@
+{
+  "name": "levni-skills",
+  "description": "Design skills for agents that draw with Levni: art direction and motion for covers, icons, banners, stickers and loops.",
+  "owner": { "name": "Ortak Alan", "url": "https://levni.dev" },
+  "plugins": [
+    {
+      "name": "levni-skills",
+      "description": "Art direction (levni-taste) and motion (levni-motion) for drawn assets made with Levni: render, read the critic, fix, re-render.",
+      "version": "0.1.0",
+      "source": "./",
+      "skills": ["./skills/levni-taste", "./skills/levni-motion"],
+      "author": { "name": "Ortak Alan", "url": "https://levni.dev" },
+      "homepage": "https://levni.dev",
+      "repository": "https://github.com/Levni-Dev/levni-skills",
+      "license": "MIT",
+      "keywords": ["design", "illustration", "levni", "art-direction", "animation", "mcp"]
+    }
+  ]
+}

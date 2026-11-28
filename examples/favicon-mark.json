@@ -1,0 +1,3 @@
+{ "seed": 11, "format": "square", "background": "blue", "elements": [
+  { "type": "prop", "name": "tulip", "x": 540, "y": 540, "size": 930, "fit": true, "diecut": { "offset": 26 } }
+] }
