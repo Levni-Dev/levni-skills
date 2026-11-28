@@ -42,6 +42,7 @@ Other clients and the CLI: see the [Levni README](https://github.com/Levni-Dev/l
 | --- | --- | --- |
 | 01 | [`levni-taste`](skills/levni-taste/SKILL.md) | art direction for drawn assets: house rules, a kind to recipe table with 16 recipe cards, a Never list, and the render, critic, look, fix loop. The long form is 23 numbered rules with self-check questions in [`taste-rules.md`](skills/levni-taste/references/taste-rules.md) |
 | 02 | [`levni-motion`](skills/levni-motion/SKILL.md) | motion from Levni scenes: the time field `t`, `boil`, `spin` and `drift`, loops that end where they start, frames for Remotion, Motion Canvas and CSS, and which format plays where |
+| 03 | [`levni-shots`](skills/levni-shots/SKILL.md) | 25 ready-made motion shots (logo sting, launch card, typed headline, quote, story, chart, riso print run): pick one, fill the user's words, drawing and inks, render a loop. Needs Levni 0.5.0 |
 
 Each skill follows the same five parts: **When**, **Read**, **Do**, **Check**, **Ship**. Every rule maps to a real Levni field, element, format, critic note or tool.
 
