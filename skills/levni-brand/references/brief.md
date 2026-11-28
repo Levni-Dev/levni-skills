@@ -5,7 +5,7 @@
 Ask only what you do not know yet. Short answers are fine.
 
 1. **Name.** As it should appear on a card. Up to 40 characters; the board reads best at 14 or fewer, so ask for a short form when the name is long.
-2. **One line.** What it is or does, in the person's words (90 characters at most). This becomes `tagline`, and the poster words come from it unless you give `words`. On the board's wordmark tile a line over about 50 characters runs to the tile's edges: keep it shorter, or check that tile.
+2. **One line.** What it is or does, in the person's words (90 characters at most). This becomes `tagline`, and the poster words come from it unless you give `words`. On the board's wordmark tile a line over about 50 characters wraps to two lines (Levni 0.6.0); on older versions it runs to the tile's edges, so keep it shorter there.
 3. **What it makes or sells, in two or three nouns.** These pick the mark: bread, figs, tea; a terminal, a cat; a guitar, a ticket.
 4. **Colours.** Hex values, a site to read them from, or a feeling ("warm, like a bakery"; "night, neon"). For a feeling, call `route_design` with the feeling plus `palette` and offer its palettes.
 5. **Where it will live.** The web, GitHub, Instagram, print. This decides which assets to draw first and whether to set `posters: 8`.

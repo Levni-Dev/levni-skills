@@ -36,7 +36,7 @@ A kit is one decision made once and repeated everywhere: one name, one drawing, 
 
 - Read every note the kit returns. A note that the name was shortened on the board means choose a shorter display name or accept it knowingly.
 - Look at `story.png` and `og.png` at phone size: the name must still read.
-- On the board's wordmark tile, the tagline must sit inside the tile. A long tagline runs to its edges: shorten it in the spec.
+- On the board's wordmark tile, the tagline must sit inside the tile. Levni 0.6.0 wraps a long one to two lines; before 0.6.0 it runs to the edges, so shorten it in the spec.
 - The mark should be the same drawing everywhere; if the person dislikes it on the board, change `brand.mark`, not one file.
 - `brand.json` holds what the kit resolved. If the inks it chose are not what the person said, the spec was ambiguous: fix it there.
 
