@@ -1,0 +1,6 @@
+{ "seed": 11, "format": "og", "finish": "soft", "background": "dark", "elements": [
+  { "type": "dither", "x": 0, "y": 0, "w": 1200, "h": 440, "colors": ["blue", "coral"], "mode": "linear", "angle": 90, "from": 0.05, "to": 1.05, "cell": 8, "matrix": 8 },
+  { "type": "dither", "x": 820, "y": 380, "r": 190, "colors": ["coral", "mustard"], "mode": "radial", "cx": 820, "cy": 240, "radius": 330, "from": 1, "to": 0.42, "cell": 8, "matrix": 8 },
+  { "type": "dither", "x": 0, "y": 440, "w": 1200, "h": 190, "color": "blue", "mode": "linear", "angle": 90, "from": 0.55, "to": 0, "cell": 8, "matrix": 8, "pattern": "line" },
+  { "type": "type", "text": "dusk, 8 px at a time", "x": 64, "y": 70, "size": 40, "font": "pixel", "color": "#F3F1EA" }
+] }

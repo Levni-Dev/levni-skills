@@ -1,0 +1,5 @@
+{ "seed": 9, "format": "og", "background": "paper", "finish": "soft", "elements": [
+  { "type": "glyphfill", "shape": "sphere", "x": 880, "y": 315, "size": 520, "cell": 7, "color": "ink", "accent": "coral", "land": 0.42, "light": { "angle": 215, "elev": 28 } },
+  { "type": "type", "text": "hello,\nworld", "x": 70, "y": 170, "size": 150, "font": "mono", "weight": 700, "leading": 0.95, "color": "#14181F" },
+  { "type": "label", "text": "$ npx hello-world --global", "x": 70, "y": 540, "size": 20, "upper": false, "color": "blue" }
+] }

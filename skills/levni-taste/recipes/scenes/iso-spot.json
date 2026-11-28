@@ -1,0 +1,4 @@
+{ "seed": 5, "finish": "soft", "background": "#F3F1EA", "elements": [
+  { "type": "iso", "preset": "desk", "seed": 3, "style": "soft", "palette": "pastel", "fit": [250, 0, 850, 673] },
+  { "type": "label", "text": "Work from anywhere", "x": 70, "y": 110, "size": 24, "color": "ink" }
+] }

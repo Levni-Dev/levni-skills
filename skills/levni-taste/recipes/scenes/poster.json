@@ -1,0 +1,9 @@
+{ "canvas": [1200, 1600], "finish": "soft", "background": "#EFE9DC", "elements": [
+  { "type": "shapegrid", "x": 70, "y": 110, "w": 1060, "h": 1200, "cols": 5, "rows": 6, "gap": 14, "seed": 4,
+    "colors": ["#14181F", "#F2603F"], "weights": [10, 2],
+    "spans": [ { "col": 0, "row": 3, "cols": 5, "rows": 3, "module": "blank" } ] },
+  { "type": "type", "text": "OPEN\nHOUSE", "x": 90, "y": 870, "size": 250, "font": "black", "leading": 0.9, "color": "#14181F" },
+  { "type": "furniture", "color": "#14181F", "corners": { "style": "squares", "inset": 36 },
+    "tag": { "text": "NT0407", "corner": "tl", "inset": 54 },
+    "credits": { "left": "Studio / Poster 01", "right": "12 June", "edge": "bottom", "inset": 60 } }
+] }

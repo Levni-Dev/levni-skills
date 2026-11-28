@@ -1,0 +1,8 @@
+{ "seed": 12, "background": "paper", "clip": [48, 44, 1104, 585], "elements": [
+  { "type": "panel", "x": 48, "y": 44, "w": 1104, "h": 585, "color": "blue" },
+  { "type": "waves", "x": 90, "y": 480, "w": 1020, "h": 110, "gap": 24, "color": "tone" },
+  { "type": "disc", "x": 640, "y": 300, "r": 215, "color": "tone" },
+  { "type": "prop", "name": "lighthouse", "x": 640, "y": 320, "size": 400, "shadow": true },
+  { "type": "label", "text": "Field notes / 07", "x": 100, "y": 112, "size": 18, "color": "paper" },
+  { "type": "ticks", "x": 830, "y": 150, "angle": -40, "colors": ["coral", "coral", "coral"] }
+] }

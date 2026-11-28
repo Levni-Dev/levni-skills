@@ -1,0 +1,8 @@
+{ "seed": 6, "format": "story", "background": "paper", "elements": [
+  { "type": "panel", "x": 0, "y": 0, "w": 1080, "h": 1920, "color": "tone" },
+  { "type": "label", "text": "Boğaz / 05", "x": 90, "y": 250, "size": 26, "color": "blue" },
+  { "type": "disc", "x": 540, "y": 760, "r": 380, "color": "paper" },
+  { "type": "waves", "x": 0, "y": 1060, "w": 1080, "h": 230, "gap": 30, "color": "blue" },
+  { "type": "prop", "name": "ferry", "x": 540, "y": 880, "size": 700, "shadow": true },
+  { "type": "type", "text": "The 7.40\nferry", "x": 90, "y": 1390, "size": 150, "font": "black", "leading": 0.95, "color": "#14181F" }
+] }

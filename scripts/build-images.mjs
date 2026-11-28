@@ -4,7 +4,7 @@
 //   node scripts/build-images.mjs                              (with @levni/levni installed)
 // Prints the critic's notes per scene, checks that motion-loop.json ends where it starts,
 // and writes a 32 px favicon test. Full-size renders go to a temp folder, not into the repo.
-import { readFileSync, readdirSync, mkdtempSync } from 'node:fs';
+import { readFileSync, readdirSync, mkdtempSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -17,7 +17,10 @@ const levni = LEVNI ? await import(pathToFileURL(join(LEVNI, 'src/index.mjs'))) 
 const sharp = createRequire(LEVNI ? join(LEVNI, 'package.json') : import.meta.url)('sharp');
 const tmp = mkdtempSync(join(tmpdir(), 'levni-skills-'));
 
-const scenes = readdirSync(ex).filter((f) => f.endsWith('.json')).sort();
+// RECIPE=<slug> renders one recipe card only (fast iteration); RECIPE=all or unset also renders the examples first.
+const GRID_ONLY = process.env.RECIPE === 'grid'; // RECIPE=grid rebuilds examples/recipes.webp from the existing card images
+const ONLY = process.env.RECIPE && !['all', 'grid'].includes(process.env.RECIPE) ? process.env.RECIPE : null;
+const scenes = ONLY || GRID_ONLY ? [] : readdirSync(ex).filter((f) => f.endsWith('.json')).sort();
 const full = {};
 for (const f of scenes) {
   const name = f.replace(/\.json$/, '');
@@ -29,6 +32,7 @@ for (const f of scenes) {
   console.log(`${name}: ${notes.length ? notes.join(' | ') : 'critic: no layout problems found'}`);
 }
 
+if (!ONLY && !GRID_ONLY) {
 // motion: same scene + seed + t gives the same frame, and t = 1 must match t = 0
 const motion = JSON.parse(readFileSync(join(ex, 'motion-loop.json'), 'utf8'));
 const frame = async (t) => levni.rasterize((await levni.compose({ ...motion, t })).svg);
@@ -53,4 +57,42 @@ const tiles = await Promise.all(order.map((n) => sharp(full[n]).resize(TW, TH, {
 await sharp({ create: { width: TW * 3 + G * 2, height: TH * 2 + G, channels: 3, background: '#F3F1EA' } })
   .composite(tiles.map((input, i) => ({ input, left: (i % 3) * (TW + G), top: Math.floor(i / 3) * (TH + G) })))
   .webp({ quality: 80, effort: 6 }).toFile(join(ex, 'catalogue.webp'));
+}
+
+// recipes: one image per card, and a loop for the cards whose scene moves
+const rdir = join(root, 'skills/levni-taste/recipes');
+const RECIPES = ['blog-cover', 'og-card', 'readme-banner', 'youtube-thumbnail', 'square-post', 'story', 'favicon-mark', 'icon-set',
+  'sticker-seal', 'dither-hero', 'ascii-card', 'iso-spot', 'soft3d-icon', 'mesh-title', 'chart-hand', 'poster'];
+const LOOPS = ['readme-banner', 'sticker-seal', 'dither-hero', 'ascii-card', 'soft3d-icon', 'mesh-title'];
+const kb = (f) => Math.round(statSync(f).size / 1024);
+for (const slug of GRID_ONLY ? [] : ONLY ? [ONLY] : RECIPES) {
+  const scene = JSON.parse(readFileSync(join(rdir, 'scenes', `${slug}.json`), 'utf8'));
+  const png = join(tmp, `recipe-${slug}.png`);
+  const { notes } = await levni.render(scene, png);
+  const meta = await sharp(png).metadata();
+  const img = join(rdir, 'img', `${slug}.webp`);
+  let w = Math.min(800, meta.width), q = 80;
+  for (;;) {
+    await sharp(png).resize(w).webp({ quality: q, effort: 6 }).toFile(img);
+    if (kb(img) <= 60 || (q <= 50 && w <= 480)) break;
+    if (q > 50) q -= 6; else w -= 80;
+  }
+  console.log(`recipe ${slug}: ${w}px ${kb(img)} KB | ${notes.length ? notes.join(' | ') : 'critic: no layout problems found'}`);
+  if (LOOPS.includes(slug)) {
+    const loop = join(rdir, 'img', `${slug}-loop.webp`);
+    for (const quality of [70, 55, 40]) {
+      await levni.animate(scene, loop, { frames: 16, fps: 12, width: 480, quality, boil: slug === 'sticker-seal' ? 3 : 0 });
+      if (kb(loop) <= 450) break;
+    }
+    console.log(`  loop ${slug}-loop.webp ${kb(loop)} KB`);
+  }
+}
+// recipe grid for the README: 4 x 4 tiles from the card images, in card order
+if (!ONLY) {
+  const GW = 288, GH = 180, GG = 8;
+  const tiles = await Promise.all(RECIPES.map((n) => sharp(join(rdir, 'img', `${n}.webp`)).resize(GW, GH, { fit: 'contain', background: '#F3F1EA' }).png().toBuffer()));
+  await sharp({ create: { width: GW * 4 + GG * 3, height: GH * 4 + GG * 3, channels: 3, background: '#CFCABB' } })
+    .composite(tiles.map((input, i) => ({ input, left: (i % 4) * (GW + GG), top: Math.floor(i / 4) * (GH + GG) })))
+    .webp({ quality: 78, effort: 6 }).toFile(join(ex, 'recipes.webp'));
+}
 console.log(`full-size renders: ${tmp}`);

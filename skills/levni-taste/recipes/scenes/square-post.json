@@ -1,0 +1,7 @@
+{ "seed": 8, "format": "square", "finish": "soft", "background": "#F3F1EA", "elements": [
+  { "type": "amtone", "source": "radial", "cx": 540, "cy": 420, "radius": 400, "x": 0, "y": 0, "w": 1080, "h": 760, "cell": 16, "color": "#FF3A44" },
+  { "type": "prop", "name": "key", "x": 540, "y": 400, "size": 520, "fit": true, "diecut": { "offset": 22 } },
+  { "type": "block", "x": 0, "y": 780, "w": 1080, "h": 300, "color": "#14122B" },
+  { "type": "type", "text": "Rotate your keys.", "x": 70, "y": 850, "size": 84, "font": "grotesk", "weight": 700, "tracking": -0.03, "color": "#F3F1EA" },
+  { "type": "type", "text": "Security tip 04", "x": 72, "y": 975, "size": 30, "font": "mono", "weight": 500, "color": "#D6E521" }
+] }

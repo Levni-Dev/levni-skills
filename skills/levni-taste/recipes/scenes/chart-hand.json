@@ -1,0 +1,5 @@
+{ "seed": 7, "background": "paper", "elements": [
+  { "type": "label", "text": "Sample data / replace with yours", "x": 80, "y": 90, "size": 18, "color": "blue" },
+  { "type": "type", "text": "Signups by month", "x": 80, "y": 130, "size": 56, "font": "grotesk", "weight": 700, "color": "#14181F" },
+  { "type": "bars", "x": 80, "y": 250, "w": 1040, "h": 340, "values": [20, 35, 30, 48, 62, 90], "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"], "highlight": 5, "showValues": true, "gap": 0.35 }
+] }

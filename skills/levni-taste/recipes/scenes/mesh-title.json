@@ -1,0 +1,7 @@
+{ "seed": 6, "finish": "soft", "background": "#14122B", "elements": [
+  { "type": "meshgrad", "x": 0, "y": 0, "w": 1200, "h": 673, "base": "#1B1745", "blur": 100, "drift": 0.1,
+    "stops": [{ "x": 0.15, "y": 0.2, "color": "#FF3A44", "r": 0.7 }, { "x": 0.9, "y": 0.2, "color": "#2FD4FF", "r": 0.55 }, { "x": 0.6, "y": 0.95, "color": "#4B2FD6", "r": 0.6 }],
+    "calm": [[0, 0.5, 0.7, 0.5]] },
+  { "type": "type", "text": "Launch notes", "x": 70, "y": 330, "size": 100, "font": "black", "color": "#F3F1EA" },
+  { "type": "type", "text": "What shipped in March", "x": 74, "y": 470, "size": 34, "font": "grotesk", "weight": 400, "color": "#D6E521" }
+] }

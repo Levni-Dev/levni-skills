@@ -1,0 +1,6 @@
+{ "seed": 5, "format": "youtube", "finish": "soft", "background": "#4B2FD6", "elements": [
+  { "type": "disc", "x": 1000, "y": 370, "r": 235, "color": "#D6E521" },
+  { "type": "prop", "name": "lightbulb", "x": 1000, "y": 380, "size": 410, "shadow": true },
+  { "type": "type", "text": "NO\nPLAN", "x": 70, "y": 150, "size": 205, "font": "black", "leading": 0.95, "color": "#F3F1EA" },
+  { "type": "type", "text": "what happened next", "x": 74, "y": 590, "size": 36, "font": "grotesk", "weight": 600, "color": "#D6E521" }
+] }

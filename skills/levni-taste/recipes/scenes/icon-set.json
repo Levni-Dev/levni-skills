@@ -1,0 +1,6 @@
+{ "seed": 3, "background": "paper", "elements": [
+  { "type": "prop", "name": "clock", "x": 180, "y": 336, "size": 220, "fit": true },
+  { "type": "prop", "name": "calendar", "x": 460, "y": 336, "size": 220, "fit": true },
+  { "type": "prop", "name": "magnifier", "x": 740, "y": 336, "size": 220, "fit": true },
+  { "type": "prop", "name": "envelope", "x": 1020, "y": 336, "size": 220, "fit": true }
+] }

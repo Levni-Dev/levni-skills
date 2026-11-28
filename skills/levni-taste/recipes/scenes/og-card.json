@@ -1,0 +1,5 @@
+{ "seed": 4, "format": "og", "background": "paper", "elements": [
+  { "type": "panel", "x": 700, "y": 0, "w": 500, "h": 630, "color": "tone" },
+  { "type": "prop", "name": "magnifier", "x": 950, "y": 315, "size": 360, "shadow": true }
+],
+  "title": { "text": "What a search log says about your docs", "kicker": "Notes", "position": "left", "font": "serif", "brand": "example.com" } }

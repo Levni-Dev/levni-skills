@@ -1,0 +1,6 @@
+{ "seed": 6, "background": "paper", "elements": [
+  { "type": "seal", "x": 400, "y": 340, "size": 440, "edge": "scallop", "fill": "coral", "text": "small studio", "word": "2026", "sub": "est.", "wordColor": "paper", "spin": 1 },
+  { "type": "ringtext", "x": 400, "y": 340, "r": 262, "text": "small studio · big habits", "size": 17, "repeat": true, "color": "blue", "spin": -1 },
+  { "type": "prop", "name": "rocket", "x": 880, "y": 200, "size": 220, "rot": 15, "diecut": { "offset": 16 } },
+  { "type": "stub", "x": 720, "y": 400, "w": 340, "h": 140, "fill": "tone-mustard", "text": "admit one", "stubText": "no. 07" }
+] }

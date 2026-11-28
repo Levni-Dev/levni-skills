@@ -28,7 +28,7 @@ Do not use it to make a still: use `levni-taste` for art direction, then come ba
 1. The scene format (MCP `scene_guide`, or `docs/scene.md`): the scene fields `t` and `boil`, and the element fields that move.
 2. [references/time-fields.md](references/time-fields.md): every element that reacts to `t` in Levni 0.4.0, and which ones loop seamlessly. Measured, not guessed.
 3. [references/compositing.md](references/compositing.md): how to use frames and layers in Remotion, Motion Canvas and HTML/CSS.
-4. [references/animate-0.5.md](references/animate-0.5.md): the planned `levni animate` command. **Planned, not shipped.** Check the installed version before you use it.
+4. [references/animate-0.5.md](references/animate-0.5.md): the `levni animate` command of Levni 0.5.0. **Not in 0.4.0.** Check the installed version before you use it.
 5. [references/where-formats-play.md](references/where-formats-play.md): which format plays where.
 
 ## The rules
@@ -80,7 +80,7 @@ for (let i = 0; i < N; i++) {
 
 Then join the frames with a tool you already have (ffmpeg, an image editor, or Remotion). Each crayon frame takes a few tenths of a second on a laptop; measure one frame first and multiply before a long run.
 
-**Levni 0.5.0 (planned).** `levni animate scene.json out.gif|out.webp` with `--frames`, `--fps`, `--boil`, `animate()` in code and the MCP tool `render_animation`. Use it only after you confirm it exists: `npx @levni/levni --help` lists it, or the MCP tool list contains `render_animation`. Details and the exact planned signature: [references/animate-0.5.md](references/animate-0.5.md).
+**Levni 0.5.0.** `levni animate scene.json out.gif|out.webp` with `--frames`, `--fps`, `--boil`, `animate()` in code and the MCP tool `render_animation`. Use it only after you confirm it exists: `npx @levni/levni --help` lists it, or the MCP tool list contains `render_animation`. Details and the exact signature: [references/animate-0.5.md](references/animate-0.5.md).
 
 ### 4. Pick the format
 

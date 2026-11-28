@@ -1,143 +1,100 @@
 ---
 name: levni-taste
-description: Art direction for drawn visual assets made with Levni (covers, Open Graph cards, README banners, favicons, icon sets, posters, stickers, dithered, ASCII, isometric and soft-3D art). Use when an agent must make or review an illustration, cover, icon set or brand asset as a Levni scene, when it must decide whether to draw at all, or when it must fix what the Levni critic reports. Teaches one style family per brand, a small palette with one accent, safe areas per format, text on art, banned slop patterns, and the render, critic, fix, re-render and size-check loop.
+description: Art direction and ready recipes for drawn assets made with Levni, an MIT design engine (JSON scene to illustration). Use when the user says "make a cover", "blog cover", "OG image", "social card", "README banner", "YouTube thumbnail", "icon set", "favicon", "app icon", "sticker", "poster", "story", "hero illustration", "dither", "ASCII art", "isometric", "3D icon", "mesh gradient", "hand-drawn chart", or "it looks AI-made", or asks to review a Levni scene. Routes each asset kind to one of 16 recipe cards, applies hard house rules, and runs the render, critic, look, fix loop.
 license: MIT
+compatibility: Needs Levni (npx @levni/levni, or its MCP server) to render and read the critic. Written against Levni 0.4.0 and the 0.5 animate command.
 metadata:
   author: Ortak Alan
-  version: "0.1.0"
+  version: "0.2.0"
   levni: "0.4.0"
 ---
 
 # Levni taste
 
-Art direction for pictures an agent draws with [Levni](https://levni.dev): a JSON scene in, a PNG, WebP or SVG out, drawn locally. This skill does not teach UI. It teaches when to draw, what to draw, and how to check the result before a person looks.
+Art direction for pictures an agent draws with [Levni](https://levni.dev). It is for drawn assets, not UI. Start from a recipe card, change a few fields, render, read the critic, look, fix.
 
-Every rule below maps to something Levni really has: a scene field, an element type, a style name, a format, a critic note, a CLI command or an MCP tool. If a rule needs a check Levni cannot do, it says so.
+## House rules
 
-## When
+These win over everything else in this skill and over the request's own taste. Each one is checkable; the self-check for each is in [references/taste-rules.md](references/taste-rules.md) (T numbers in brackets).
 
-Use this skill when the task is a drawn asset:
+1. **Draw only when drawing wins.** A photo, a screenshot, a real chart, a logo or nothing is sometimes better. Say so and stop. (T1)
+2. **Start from the recipe card for the kind** (table below). Copy its scene JSON and change only the fields in its Parameters table. Invent a layout only when no card fits. (T2, T4)
+3. **One style family per brand, two inks plus paper, one small accent.** Same `finish`, `style` and look family across a series. (T4, T5, T7)
+4. **One focus, about 220 px or more, with air around it.** (T8, T9)
+5. **Every cut is deliberate** (`"crop": true`); text and the focus stay inside the safe area. (T10, T11)
+6. **Headlines live in `title` or `type`, on calm ground, with a contrast you checked** (4.5:1 small, 3:1 large). Never in `label`. (T13, T14, T15)
+7. **No invented numbers, faces, hands, logos or lookalike flags.** (T16, T17)
+8. **A picture is not done until you rendered it with the real canvas, read the critic's notes, opened the image and re-rendered after the last edit.** Fixed `seed` while fixing. Each note you keep gets a one-line reason. (T18, T19, T20)
+9. **Hard news overrides all of this:** read `docs/sensitive.md` in the Levni repo first; one calm object, blue only, no text. (T3)
 
-- a blog or article cover, an Open Graph card, a README banner, a social square or story;
-- a favicon, an app mark or a sticker;
-- a set of icons or spot illustrations that must look like one hand;
-- a poster series or a brand board (`render_poster`, `render_board`);
-- reviewing a Levni scene someone else wrote.
+## Kind to recipe
 
-Do not use it for web pages, components or UI layout.
+| the request | card | size | moves |
+| --- | --- | --- | --- |
+| blog or article cover | [01 blog cover](recipes/01-blog-cover.md) | 1200 x 673 | no |
+| OG card, link preview | [02 OG card](recipes/02-og-card.md) | 1200 x 630 | no |
+| README banner, repo social preview | [03 README banner](recipes/03-readme-banner.md) | 1280 x 640 | yes |
+| YouTube thumbnail | [04 YouTube thumbnail](recipes/04-youtube-thumbnail.md) | 1280 x 720 | no |
+| square social post | [05 square post](recipes/05-square-post.md) | 1080 x 1080 | no |
+| story, vertical cover | [06 story](recipes/06-story.md) | 1080 x 1920 | no |
+| favicon, app mark | [07 favicon mark](recipes/07-favicon-mark.md) | 1080 x 1080 | no |
+| set of four icons | [08 icon set](recipes/08-icon-set.md) | 1200 x 673 | no |
+| sticker, seal, stamp, ticket | [09 sticker or seal](recipes/09-sticker-seal.md) | 1200 x 673 | yes |
+| dithered or pixel hero | [10 dithered hero](recipes/10-dither-hero.md) | 1200 x 630 | yes |
+| ASCII or glyph card | [11 ASCII card](recipes/11-ascii-card.md) | 1200 x 630 | yes |
+| isometric spot scene, diorama | [12 isometric spot](recipes/12-iso-spot.md) | 1200 x 673 | no |
+| soft 3D icon | [13 soft 3D icon](recipes/13-soft3d-icon.md) | 1080 x 1080 | yes |
+| mesh gradient with a title | [14 mesh title](recipes/14-mesh-title.md) | 1200 x 673 | yes |
+| hand-drawn chart | [15 hand-drawn chart](recipes/15-chart-hand.md) | 1200 x 673 | no |
+| poster | [16 poster](recipes/16-poster.md) | 1200 x 1600 | no |
 
-## Read
+Not covered by a card:
 
-Before the first scene:
+- A brand identity sheet or a poster series: MCP `render_board` and `render_poster` (`levni board`, `levni poster`).
+- A loop or frames of any card marked "moves: yes": the `levni-motion` skill, and `levni animate scene.json out.webp --width 480 --frames 16`.
+- A kind with no card: the closest card's scene as a base, [references/style-families.md](references/style-families.md) for the look.
 
-1. The scene format, once: MCP `scene_guide`, or `docs/scene.md` in the Levni repo. Field names in this skill come from it.
-2. The brief: what the picture is for, where it will be shown, the size it ships at, the brand inks if there are any.
-3. The brand, if it has one: a `brand.json` (`{ "brand": { "name", "tagline", "mark", "inks", "words" } }`) or a few hex colours.
-4. For hard news (loss, disaster, illness, courts, grief): `docs/sensitive.md` in the Levni repo. It overrides the rest of this file.
-
-Reference files in this skill:
-
-- [references/slop-patterns.md](references/slop-patterns.md): the banned patterns, each with its fix.
-- [references/formats-and-safe-areas.md](references/formats-and-safe-areas.md): sizes, safe areas and size budgets per destination.
-- [references/critic.md](references/critic.md): every critic note, what it measures, and its blind spots.
-- [references/style-families.md](references/style-families.md): the style families Levni draws and how to keep one per brand.
+Every card has an `img/<slug>.webp` picture, the scene in `recipes/scenes/<slug>.json`, and the critic notes to expect. `node scripts/check-recipes.mjs` renders them all.
 
 ## Do
 
-### 1. Decide whether to draw
+1. **Read the brief:** what the picture is for, where it is shown, the size it ships at, the brand inks if any (`brand.json` or a few hex colours). Read the scene format once: MCP `scene_guide` or `docs/scene.md`.
+2. **Decide** (rule 1). If drawing is wrong, say why in one line and stop.
+3. **Pick the card** from the table. Read its Intent, Pitfalls and Check; copy its scene.
+4. **Change the Parameters.** Put the brand's `style` once at the scene top. Find props with `levni list <word>` or MCP `list_props`; compare with `levni sheet out.png <names>`.
+5. **Render:** `levni render scene.json out.png` (or MCP `render_scene` with `out`). It prints the critic's notes.
+6. **Read the notes** against the card's expected notes ([references/critic.md](references/critic.md) lists each note and its fix). Fix the scene, not the note.
+7. **Look at the image.** Idea reads, focus largest, no cut text, palette holds, nothing overlaps. Fix what you see, keep `seed`, re-render.
+8. **Check the destination:** pixel size, file size, and 32 px and 16 px for marks and icons ([references/formats-and-safe-areas.md](references/formats-and-safe-areas.md)).
+9. **Ship:** the scene JSON, the file at its size and format, the final critic notes with a reason for each one kept, a contact image for a set, and "drawings by Ortak Alan (CC BY 4.0)" when Folio drawings are used.
 
-Draw only when a drawing says something a photo, a screenshot or nothing would not. Stop and say so when:
+To check a session's scene files automatically, see [references/hook.md](references/hook.md).
 
-- **A photo is better.** The story is about a real person, place, product or event. Levni draws no faces and no real people (`docs/scene.md`: "No faces, no hands"). Use the photo.
-- **A screenshot is better.** The page documents a UI, a terminal output or a dashboard. Show the real thing.
-- **A real chart is better.** Readers must read exact values. Levni's `bars`, `linechart`, `pie`, `donut` and `isochart` are hand-drawn for illustration; use them only with numbers you were given, never invented ones.
-- **A logo is needed.** The Folio has no brand logos (`BRAND_LOGOS.md`). If you have the right to show a logo, place it with the `image` element; do not draw one.
-- **Nothing is better.** A short note, a changelog line or a page that already has a strong image does not need a cover.
+## Known gaps
 
-### 2. Pick one idea
+- MCP `render_scene` and `critique_scene` use a 1200 x 673 canvas whatever the `format` (Levni 0.4.0). For `og`, `square`, `story`, `youtube` or `canvas`, use the CLI or `render()`.
+- The critic does not see the `title` layer, and counts only some types as a focus (list in [references/critic.md](references/critic.md)).
+- It cannot judge meaning, clashes or readable text. That is step 7.
 
-Write three object metaphors for the story and keep the sharpest (`docs/scene.md`, "Pick an idea first"). A heart, bulb, gear, globe, handshake or rocket on its own is a cliché. Find props with `list_props` (MCP) or `levni list <word>`, and compare variants with `show_props` or `levni sheet out.png <name> ...`.
+## Never
 
-### 3. Pick one style family per brand
+- Never ship a picture you did not open.
+- Never add an element only to silence a critic note.
+- Never change `seed` while fixing layout.
+- Never invent chart numbers, shares or statistics.
+- Never draw a face, a hand, a real person, a brand logo or a flag that looks like a real one.
+- Never set a headline in `label`.
+- Never mix two finishes or two look families inside one set.
+- Never put text in a picture about loss, disaster, illness, courts or grief.
+- Never use a lone heart, bulb, gear, globe, handshake or rocket as the whole idea.
+- Never put a favicon through without looking at it at 32 px and 16 px.
+- Never pass a scene file to `levni check` (it checks Folio props).
 
-Choose one family and keep it for every asset of that brand. The families, with their real switches, are in [references/style-families.md](references/style-families.md). In short:
+## References
 
-- `finish`: `crayon` (default, hand-inked, riso plates, paper grain) or `soft` (clean edges, film grain). Do not mix finishes inside one set.
-- `style`: `riso` (default), `miniature`, or the brand's own inks as an object, e.g. `{ "blue": "#4B2FD6", "coral": "#FF3A44" }`. Keys must be house colour names; `brandPack` throws on an unknown name or a non-hex value.
-- A look family: props in line art, `soft3d` / `extrude3d`, `iso`, `dither` / `screen`, `glyphfill`, `meshgrad`, `engrave` / `terrain`, `seal` / `stub`. Pick one as the brand's main voice and at most one more as a supporting voice.
-
-### 4. Keep the palette small
-
-House rule from `docs/scene.md`: at most two main inks plus paper per scene; a third colour only as a small accent. Do it with real fields:
-
-- Name colours (`blue`, `ink`, `coral`, `mustard`, `green`, `paper`, `tone`, `tone-coral`, ...) so a `style` pack can re-ink them.
-- Pull a prop into the palette with `recolor` (`{ "mustard": "tone-coral" }`) or fold it into blue with `"palette": "blue"`.
-- Let the accent appear once or twice. `ticks` is meant "once or twice per scene".
-
-### 5. Compose for the destination
-
-Pick the canvas with `format` (`cover`, `og`, `square`, `story`, `youtube`, `poster`, `poster-tall`, `a4`) or `canvas: [w, h]`. Then:
-
-- **One focus.** One element clearly the largest, at least ~220 px. The critic checks this.
-- **Air around the focus.** Fill the frame, but leave the focus room.
-- **Bleed on purpose only.** A cut-off object needs `"crop": true`, or the critic flags it.
-- **Respect the safe area.** Keep text and the focus inside it. Numbers per format: [references/formats-and-safe-areas.md](references/formats-and-safe-areas.md).
-- **Reuse, do not crop.** To ship one cover in several sizes, render the same scene with `--format og|square|story|youtube` (CLI) or `"format"` + `"reflow": true`. Reflow recomposes; it does not crop. Author tall formats directly when the cluster is wide and shallow.
-
-### 6. Put text on art carefully
-
-- Headlines go in the `title` layer (`text`, `kicker`, `brand`, `position`: `bottom`, `top`, `left`, `band`) or in `type` elements (bundled OFL fonts drawn as paths: `grotesk`, `black`, `mono`, `pixel`). `label` is a small mono label, "not for headlines".
-- On busy or dark art use `title.band`, or `title.color`. Without a band the title gets only a thin halo.
-- For a mesh-gradient background, keep text in a `calm` zone of the `meshgrad`.
-- The `title` layer uses system fonts in PNG and WebP (librsvg ignores `@font-face`). For exact type in raster output, use `type`.
-- Levni does not measure text contrast. Check it yourself: aim for at least 4.5:1 for small text and 3:1 for large display type, using the two hex values you set.
-- Sensitive stories: no text in the picture at all (`docs/sensitive.md`).
-
-### 7. Avoid slop
-
-Read [references/slop-patterns.md](references/slop-patterns.md) once per task. Each banned pattern there names the Levni field or note that catches or fixes it.
-
-## Check
-
-Run this loop for every asset. Stop only when every step passes or every remaining note is explained in one line.
-
-1. **Render.** MCP `render_scene` with `out`, or `levni render scene.json out.png`. Both return the critic's notes.
-2. **Read the notes.** For quick iterations without an image, use `critique_scene`. What each note means and how to fix it: [references/critic.md](references/critic.md).
-3. **Fix the scene, not the note.** Move, resize, set `crop` only when the cut is the idea. Never add an element just to silence a note.
-4. **Re-render** with the same `seed`. Same scene, same seed, same picture, so any change you see is your change.
-5. **Look at the picture.** The critic is "cheap and blind to meaning". Look at the preview (`render_scene` returns a 560 px preview; the CLI writes `<out>.prev.jpg` with `--preview`). Check: does the idea read, is the focus the largest thing, is any text cut, does the palette hold.
-6. **Size checks.**
-   - Pixel size matches the destination (table in the formats reference).
-   - File size: `.webp` output steps quality down to stay under about 110 KB (`toWebp`, `budgetKB: 110`); prefer `.webp` for web covers and `.png` for crisp pixel art and favicons.
-   - Favicons and marks: downscale the square render to 32 px and 16 px and look. If the mark is a blob, use a simpler prop, a bolder `diecut`, or fill more of the square.
-   - Icon sets: render the whole set in one scene and compare stroke, fill and size side by side.
-7. **Optional second opinion.** `levni judge score` rates an image for a brief with the user's own OpenRouter key. Do not auto-reject calm images on sensitive topics; judges under-rate them (`docs/sensitive.md`).
-
-### Known critic gaps to work around
-
-- The MCP tools `render_scene` and `critique_scene` measure against the default 1200 × 673 canvas, even for `og`, `square`, `story` or custom canvases (Levni 0.4.0). For those formats, confirm with the CLI (`levni render`), which passes the real canvas.
-- The critic does not see the `title` layer. A left title with a right-side drawing reports "weight is lopsided"; that note is expected.
-- The focal-symbol check counts only some element types (list in [references/critic.md](references/critic.md)). A big `seal`, `glyphfill`, `type` or `meshgrad` hero gets "no clear focal symbol" even when it is the focus.
-- `levni check` checks Folio props, not scenes. Do not pass it a scene file.
-
-## Ship
-
-Hand back:
-
-- the scene JSON (it is the source; keep it next to the image);
-- the rendered file at the destination size and format;
-- the critic's final notes, with one line per note you kept on purpose;
-- for a set: every file, plus a contact image of the set;
-- the credit line when Folio drawings are used: "drawings by Ortak Alan (CC BY 4.0)".
-
-## Examples
-
-Scenes in this repository's `examples/` folder, each rendered with Levni 0.4.0 and checked with its critic:
-
-| scene | shows | critic |
-| --- | --- | --- |
-| `cover-riso.json` | one focus on a disc, two inks plus one coral accent, a label inside the card | clean |
-| `og-card.json` | `format: "og"`, `title` with `position: "left"`, the drawing on the right | "weight is lopsided": expected, the critic cannot see the title |
-| `icon-set.json` | four props, one size with `fit`, one ink and one fill through `recolor` | clean |
-| `readme-banner.json` | 1280 × 640, `meshgrad` with a `calm` zone, `type` headline, `extrude3d` focus | clean |
-| `favicon-mark.json` | `square`, one prop with `diecut`, filling most of the square for 32 px | clean |
+- [references/taste-rules.md](references/taste-rules.md): rules T1 to T23 with reasons and self-check questions
+- [references/slop-patterns.md](references/slop-patterns.md): the banned patterns and their fixes
+- [references/style-families.md](references/style-families.md): the families Levni draws, and icon sets
+- [references/formats-and-safe-areas.md](references/formats-and-safe-areas.md): sizes, safe areas, file budgets
+- [references/critic.md](references/critic.md): every critic note and its blind spots
+- [references/hook.md](references/hook.md): run the critic as a Claude Code Stop hook (opt in)
