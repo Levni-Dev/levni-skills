@@ -43,6 +43,7 @@ Other clients and the CLI: see the [Levni README](https://github.com/Levni-Dev/l
 | 01 | [`levni-taste`](skills/levni-taste/SKILL.md) | art direction for drawn assets: house rules, a kind to recipe table with 16 recipe cards, a Never list, and the render, critic, look, fix loop. The long form is 23 numbered rules with self-check questions in [`taste-rules.md`](skills/levni-taste/references/taste-rules.md) |
 | 02 | [`levni-motion`](skills/levni-motion/SKILL.md) | motion from Levni scenes: the time field `t`, `boil`, `spin` and `drift`, loops that end where they start, frames for Remotion, Motion Canvas and CSS, and which format plays where |
 | 03 | [`levni-shots`](skills/levni-shots/SKILL.md) | 25 ready-made motion shots (logo sting, launch card, typed headline, quote, story, chart, riso print run): pick one, fill the user's words, drawing and inks, render a loop. Needs Levni 0.5.0 |
+| 04 | [`levni-router`](skills/levni-router/SKILL.md) | route the job first: the Levni tool for it, the assets to use with their licences, or a plain "not in Levni" with open tools that do it. Needs Levni 0.6.0 |
 
 Each skill follows the same five parts: **When**, **Read**, **Do**, **Check**, **Ship**. Every rule maps to a real Levni field, element, format, critic note or tool.
 
@@ -97,6 +98,10 @@ node scripts/build-images.mjs                            # or with @levni/levni 
 | [`motion-loop.json`](examples/motion-loop.json) | no clear focal symbol: expected, the critic does not count a `seal` as a focus. `t = 0` and `t = 1` match |
 
 ![Four frames of the looping seal at t = 0, 0.25, 0.5 and 0.75](examples/motion-loop-frames.webp)
+
+## Our own takes
+
+Some popular skills teach jobs Levni users need too. We remake them for drawn assets, from the job alone, without copying a word: the rules are in [CLEAN-ROOM.md](CLEAN-ROOM.md), with the list of what is shipped, next and wanted, and `scripts/check-originality.mjs` checks every new skill against the one that inspired it.
 
 ## Propose a skill
 
