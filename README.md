@@ -44,6 +44,7 @@ Other clients and the CLI: see the [Levni README](https://github.com/Levni-Dev/l
 | 02 | [`levni-motion`](skills/levni-motion/SKILL.md) | motion from Levni scenes: the time field `t`, `boil`, `spin` and `drift`, loops that end where they start, frames for Remotion, Motion Canvas and CSS, and which format plays where |
 | 03 | [`levni-shots`](skills/levni-shots/SKILL.md) | 25 ready-made motion shots (logo sting, launch card, typed headline, quote, story, chart, riso print run): pick one, fill the user's words, drawing and inks, render a loop. Needs Levni 0.5.0 |
 | 04 | [`levni-router`](skills/levni-router/SKILL.md) | route the job first: the Levni tool for it, the assets to use with their licences, or a plain "not in Levni" with open tools that do it. Needs Levni 0.6.0 |
+| 05 | [`levni-brand`](skills/levni-brand/SKILL.md) | a first, consistent brand kit from a name, a short brief or a website: five questions, choosing the mark on purpose, settling the inks, drafting the board first, then the whole kit |
 
 Each skill follows the same five parts: **When**, **Read**, **Do**, **Check**, **Ship**. Every rule maps to a real Levni field, element, format, critic note or tool.
 

@@ -8,14 +8,15 @@
   "plugins": [
     {
       "name": "levni-skills",
-      "description": "Routing (levni-router), art direction (levni-taste), motion (levni-motion) and ready-made shots (levni-shots) for drawn assets made with Levni: route the job, render, read the critic, fix, re-render.",
-      "version": "0.2.0",
+      "description": "Routing (levni-router), brand kits (levni-brand), art direction (levni-taste), motion (levni-motion) and ready-made shots (levni-shots) for drawn assets made with Levni: route the job, render, read the critic, fix, re-render.",
+      "version": "0.3.0",
       "source": "./",
       "skills": [
         "./skills/levni-taste",
         "./skills/levni-motion",
         "./skills/levni-shots",
-        "./skills/levni-router"
+        "./skills/levni-router",
+        "./skills/levni-brand"
       ],
       "author": {
         "name": "Ortak Alan",

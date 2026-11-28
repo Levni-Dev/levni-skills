@@ -20,7 +20,7 @@ Some skills in the wild teach jobs that Levni users need too: art direction for 
 | art direction for drawn assets | page-design taste skills | `levni-taste` | shipped |
 | motion that loops and lands | motion-polish skills | `levni-motion` | shipped |
 | a library of ready shots filled with the user's words | shot-card skills for code video | `levni-shots` | shipped |
-| a whole brand kit from a name or a URL | brand-kit and image-generation skills (open requests for URL extraction) | `levni-brand` | next |
+| a whole brand kit from a name or a URL | brand-kit and image-generation skills (open requests for URL extraction) | `levni-brand` | shipped |
 | print production: riso plates, zines, fold-ups | none we know of | `levni-print` | next |
 | a storyboard and a reel from a shot list | cinematic code-video skills | `levni-storyboard` | wanted |
 | a review of a picture before a person sees it | gate and lint steps in taste skills | `levni-critique` | wanted |
