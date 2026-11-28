@@ -45,6 +45,7 @@ Other clients and the CLI: see the [Levni README](https://github.com/Levni-Dev/l
 | 03 | [`levni-shots`](skills/levni-shots/SKILL.md) | 25 ready-made motion shots (logo sting, launch card, typed headline, quote, story, chart, riso print run): pick one, fill the user's words, drawing and inks, render a loop. Needs Levni 0.5.0 |
 | 04 | [`levni-router`](skills/levni-router/SKILL.md) | route the job first: the Levni tool for it, the assets to use with their licences, or a plain "not in Levni" with open tools that do it. Needs Levni 0.6.0 |
 | 05 | [`levni-brand`](skills/levni-brand/SKILL.md) | a first, consistent brand kit from a name, a short brief or a website: five questions, choosing the mark on purpose, settling the inks, drafting the board first, then the whole kit |
+| 06 | [`levni-print`](skills/levni-print/SKILL.md) | print production: plan the inks for the drums, keep small type on the dark plate, size for the sheet, separate into riso plates, read the proof, and make zines with an A4 fold-up |
 
 Each skill follows the same five parts: **When**, **Read**, **Do**, **Check**, **Ship**. Every rule maps to a real Levni field, element, format, critic note or tool.
 
