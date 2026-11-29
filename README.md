@@ -3,7 +3,7 @@
 <h1>Levni Skills</h1>
 
 **Design skills for agents that draw.**<br>
-Art direction and motion for covers, icons, banners, stickers and loops, written for agents that use [Levni](https://levni.dev).
+Art direction, motion, brand kits, print and review for covers, icons, banners, stickers, loops and promos, written for agents that use [Levni](https://levni.dev). Every skill with a picture it drew: [levni.dev/skills](https://levni.dev/skills/).
 
 </div>
 
@@ -49,10 +49,10 @@ Other clients and the CLI: see the [Levni README](https://github.com/Levni-Dev/l
 | # | skill | what it teaches |
 | --- | --- | --- |
 | 01 | [`levni-taste`](skills/levni-taste/SKILL.md) | art direction for drawn assets: house rules, a kind to recipe table with 16 recipe cards, a Never list, and the render, critic, look, fix loop. The long form is 23 numbered rules with self-check questions in [`taste-rules.md`](skills/levni-taste/references/taste-rules.md) |
-| 02 | [`levni-motion`](skills/levni-motion/SKILL.md) | motion from Levni scenes: the time field `t`, `boil`, `spin` and `drift`, loops that end where they start, frames for Remotion, Motion Canvas and CSS, and which format plays where |
+| 02 | [`levni-motion`](skills/levni-motion/SKILL.md) | motion from Levni scenes: `levni animate`, motion on any element, the time field `t`, `boil`, loops that end where they start, frames for Remotion, Motion Canvas and CSS, and which format plays where |
 | 03 | [`levni-shots`](skills/levni-shots/SKILL.md) | 25 ready-made motion shots (logo sting, launch card, typed headline, quote, story, chart, riso print run): pick one, fill the user's words, drawing and inks, render a loop. Needs Levni 0.5.0 |
 | 04 | [`levni-router`](skills/levni-router/SKILL.md) | route the job first: the Levni tool for it, the assets to use with their licences, or a plain "not in Levni" with open tools that do it. Needs Levni 0.6.0 |
-| 05 | [`levni-brand`](skills/levni-brand/SKILL.md) | a first, consistent brand kit from a name, a short brief or a website: five questions, choosing the mark on purpose, settling the inks, drafting the board first, then the whole kit |
+| 05 | [`levni-brand`](skills/levni-brand/SKILL.md) | a first, consistent brand kit from a name, a short brief or a website: five questions, choosing the mark on purpose, settling the inks, drafting the board first, then the whole kit and a ten-second promo. Promo needs Levni 0.6.0 |
 | 06 | [`levni-print`](skills/levni-print/SKILL.md) | print production: plan the inks for the drums, keep small type on the dark plate, size for the sheet, separate into riso plates, read the proof, and make zines with an A4 fold-up |
 | 07 | [`levni-critique`](skills/levni-critique/SKILL.md) | review before a person sees it: the critic's notes with their fixes, eight checks the critic cannot make (edges, type contrast, drawings on drawings, phone size, focal point, words, credits, subject), loop seams, and a keep, fixed, choice report |
 | 08 | [`levni-storyboard`](skills/levni-storyboard/SKILL.md) | a short video planned as a drawn shot list: five beats, cameras, brand grounds, the sheet for approval, then full-size frames with timings or a Levni reel |

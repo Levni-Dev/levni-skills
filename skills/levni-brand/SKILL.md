@@ -1,11 +1,11 @@
 ---
 name: levni-brand
-description: Make a first, consistent brand kit with Levni from a name, a short brief or a website URL. One brand spec becomes a mark, favicons, a palette, OG and cover images, a square post, a story, a README banner, a brand board, a poster series and a short loop, all in the same inks, drawn locally with no image model. Use for "make a brand kit", "brand identity for my project", "social assets for our launch", "a logo and colours for X", "use the colours from our site", "assets for a new repo", or any request for several matching assets at once.
+description: Make a first, consistent brand kit with Levni from a name, a short brief or a website URL. One brand spec becomes a mark, favicons, a palette, OG and cover images, a square post, a story, a README banner, a brand board, a poster series and a short loop, then a ten-second promo, all in the same inks, drawn locally with no image model. Use for "make a brand kit", "brand identity for my project", "social assets for our launch", "a logo and colours for X", "use the colours from our site", "assets for a new repo", or any request for several matching assets at once.
 license: MIT
 metadata:
   author: Ortak Alan
-  version: "0.1.0"
-  levni: "0.5.0"
+  version: "0.2.0"
+  levni: "0.6.0"
 ---
 
 # Levni brand
@@ -30,7 +30,8 @@ A kit is one decision made once and repeated everywhere: one name, one drawing, 
 3. **Settle the inks.** One to five `#RRGGBB`. Put the brand's main colour first; include a very light one if the brand has a paper colour. Leave out greys: the kit adds its own paper and ink.
 4. **Draft small.** Render with `only: ["board", "og"]` first. Look at the board: is the name readable, does the mark read in one ink, do the inks sit well together? Fix the spec, not the files.
 5. **Render the kit.** Drop `only` (and set `posters: 8` if the person wants the whole series). It takes about 15 seconds.
-6. **Change one asset later** by editing its scene in `kit.json` and rendering it again with `render_scene`, `levni board` or `levni poster`, never by re-drawing it from scratch, so it stays in the family.
+6. **Add the promo** (Levni 0.6.0 and newer): `render_promo` with the same `brand` (or `levni promo brand.json promo.mp4`) plays the mark, the line, the words, the inks and the address in about ten seconds. It prints what it read; check the name and line before you hand it over. Give `brand.url` as a bare host (`kumru.coffee`) or a full URL.
+7. **Change one asset later** by editing its scene in `kit.json` and rendering it again with `render_scene`, `levni board` or `levni poster`, never by re-drawing it from scratch, so it stays in the family.
 
 ## Check
 

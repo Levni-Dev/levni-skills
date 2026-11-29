@@ -1,11 +1,11 @@
 ---
 name: levni-motion
-description: Make motion from Levni scenes - looping GIFs, animated WebP, frame sequences and layers for Remotion, Motion Canvas or plain HTML/CSS. Use when an agent must animate a Levni illustration, cover, sticker, seal, mesh gradient or soft-3D shape, render frames from a scene's time field `t`, add a hand-drawn shimmer with `boil`, make a seamless loop, or pick a format that plays where the asset will be shown. Covers what Levni 0.4.0 can do today and the `levni animate` command planned for 0.5.0.
+description: Make motion from Levni scenes - looping GIFs, animated WebP, frame sequences and layers for Remotion, Motion Canvas or plain HTML/CSS. Use when an agent must animate a Levni illustration, cover, sticker, seal, mesh gradient or soft-3D shape, render frames from a scene's time field `t`, add a hand-drawn shimmer with `boil`, make a seamless loop, or pick a format that plays where the asset will be shown. Covers `levni animate` and the MCP tool `render_animation` (Levni 0.5.0 and newer), motion on any element, and frames from code for video tools.
 license: MIT
 metadata:
   author: Ortak Alan
-  version: "0.1.0"
-  levni: "0.4.0"
+  version: "0.2.0"
+  levni: "0.6.0"
 ---
 
 # Levni motion
@@ -25,10 +25,10 @@ Do not use it to make a still: use `levni-taste` for art direction, then come ba
 
 ## Read
 
-1. The scene format (MCP `scene_guide`, or `docs/scene.md`): the scene fields `t` and `boil`, and the element fields that move.
-2. [references/time-fields.md](references/time-fields.md): every element that reacts to `t` in Levni 0.4.0, and which ones loop seamlessly. Measured, not guessed.
+1. The scene format (MCP `scene_guide`, or `docs/scene.md`): the scene fields `t` and `boil`, the element fields that move, and the `motion` field any element takes (`float`, `sway`, `pulse`, `spin`, `pop`, `fade`, `slide`, `wipe`, `typewriter`) plus a scene `camera`. Every preset as a small loop with its JSON: [levni.dev/motion](https://levni.dev/motion/).
+2. [references/time-fields.md](references/time-fields.md): every element that reacts to `t` on its own, and which ones loop seamlessly. Measured on Levni 0.4.0, not guessed; elements added since then are in the motion catalogue.
 3. [references/compositing.md](references/compositing.md): how to use frames and layers in Remotion, Motion Canvas and HTML/CSS.
-4. [references/animate-0.5.md](references/animate-0.5.md): the `levni animate` command of Levni 0.5.0. **Not in 0.4.0.** Check the installed version before you use it.
+4. [references/animate-0.5.md](references/animate-0.5.md): the `levni animate` command (Levni 0.5.0 and newer). On an older Levni, use the frame loop in step 3.
 5. [references/where-formats-play.md](references/where-formats-play.md): which format plays where.
 
 ## The rules
@@ -57,11 +57,13 @@ Pick one or two moving things, not everything. Good pairs:
 - a `glyphfill` sphere turning once;
 - a still drawing with only `boil` stepping, for the hand-drawn shimmer.
 
-Avoid `sunburst` and `rose` in loops: in 0.4.0 they do not end where they start (see `time-fields.md`). `spiro` with `animate: true` draws itself in once; use it for a one-shot, not a loop.
+Avoid `sunburst` and `rose` in loops: they do not end where they start (see `time-fields.md`; checked again on 0.6.0). `spiro` with `animate: true` draws itself in once; use it for a one-shot, not a loop.
 
 ### 3. Render the frames
 
-**Levni 0.4.0 (today).** There is no animate command yet. Render frames from code with the real API:
+**Levni 0.5.0 and newer: use `levni animate`.** `levni animate scene.json out.gif|out.webp|out.mp4` with `--frames`, `--fps`, `--boil`, `--width` and `--strip frames.png` (look at the strip), `animate()` in code, and the MCP tool `render_animation`, which returns the critic's notes and a strip of four frames. MP4 needs ffmpeg. Confirm it exists first: `npx @levni/levni --help` lists it, or the MCP tool list contains `render_animation`. Details: [references/animate-0.5.md](references/animate-0.5.md). For ready-made motion with the person's words, use `levni-shots`; for shots joined into one video, `render_reel`.
+
+**Frames from code** (Levni 0.4.0, or when a video tool wants a PNG sequence; `levni animate --frames-dir` also writes one). Render each frame with the real API:
 
 ```js
 import { render } from '@levni/levni';
@@ -79,8 +81,6 @@ for (let i = 0; i < N; i++) {
 ```
 
 Then join the frames with a tool you already have (ffmpeg, an image editor, or Remotion). Each crayon frame takes a few tenths of a second on a laptop; measure one frame first and multiply before a long run.
-
-**Levni 0.5.0.** `levni animate scene.json out.gif|out.webp` with `--frames`, `--fps`, `--boil`, `animate()` in code and the MCP tool `render_animation`. Use it only after you confirm it exists: `npx @levni/levni --help` lists it, or the MCP tool list contains `render_animation`. Details and the exact signature: [references/animate-0.5.md](references/animate-0.5.md).
 
 ### 4. Pick the format
 
