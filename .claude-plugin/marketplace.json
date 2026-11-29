@@ -8,8 +8,8 @@
   "plugins": [
     {
       "name": "levni-skills",
-      "description": "Routing (levni-router), brand kits (levni-brand), print production (levni-print), review (levni-critique), storyboards and reels (levni-storyboard), art direction (levni-taste), motion (levni-motion) and ready-made shots (levni-shots) for drawn assets made with Levni.",
-      "version": "0.5.0",
+      "description": "Routing (levni-router), brand kits (levni-brand), print production (levni-print), review (levni-critique), storyboards and reels (levni-storyboard), looks (levni-looks), art direction (levni-taste), motion (levni-motion) and ready-made shots (levni-shots) for drawn assets made with Levni.",
+      "version": "0.6.0",
       "source": "./",
       "skills": [
         "./skills/levni-taste",
@@ -19,7 +19,8 @@
         "./skills/levni-brand",
         "./skills/levni-print",
         "./skills/levni-critique",
-        "./skills/levni-storyboard"
+        "./skills/levni-storyboard",
+        "./skills/levni-looks"
       ],
       "author": {
         "name": "Ortak Alan",

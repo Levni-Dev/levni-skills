@@ -24,5 +24,6 @@ Some skills in the wild teach jobs that Levni users need too: art direction for 
 | print production: riso plates, zines, fold-ups | none we know of | `levni-print` | shipped |
 | a storyboard and a reel from a shot list | cinematic code-video skills | `levni-storyboard` | shipped |
 | a review of a picture before a person sees it | gate and lint steps in taste skills | `levni-critique` | shipped |
+| one illustration style per product, with its own palette and checks | illustration-style skill sets (one skill per style) | `levni-looks` | shipped |
 
 Suggest one with an issue titled "skill:" on [Levni-Dev/levni](https://github.com/Levni-Dev/levni/issues/new).

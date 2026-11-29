@@ -48,6 +48,7 @@ Other clients and the CLI: see the [Levni README](https://github.com/Levni-Dev/l
 | 06 | [`levni-print`](skills/levni-print/SKILL.md) | print production: plan the inks for the drums, keep small type on the dark plate, size for the sheet, separate into riso plates, read the proof, and make zines with an A4 fold-up |
 | 07 | [`levni-critique`](skills/levni-critique/SKILL.md) | review before a person sees it: the critic's notes with their fixes, eight checks the critic cannot make (edges, type contrast, drawings on drawings, phone size, focal point, words, credits, subject), loop seams, and a keep, fixed, choice report |
 | 08 | [`levni-storyboard`](skills/levni-storyboard/SKILL.md) | a short video planned as a drawn shot list: five beats, cameras, brand grounds, the sheet for approval, then full-size frames with timings or a Levni reel |
+| 09 | [`levni-looks`](skills/levni-looks/SKILL.md) | pick a look by the job (halftone, one-line, marker, cutout, airy, stamp, mono), write scenes a look can reprint, and check the four things a look can break. Needs Levni 0.6.0 |
 
 Each skill follows the same five parts: **When**, **Read**, **Do**, **Check**, **Ship**. Every rule maps to a real Levni field, element, format, critic note or tool.
 
