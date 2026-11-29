@@ -28,11 +28,19 @@ claude plugin marketplace add Levni-Dev/levni-skills
 claude plugin install levni-skills@levni-skills
 ```
 
+In Codex: copy (or symlink) the skill folders into `.agents/skills/` in your repository, or `~/.agents/skills/` for every project. Each skill carries `agents/openai.yaml`, so it shows in Codex with its name, a short description, the Levni mark and a starter prompt; mention one with `$levni-brand`.
+
+```bash
+git clone https://github.com/Levni-Dev/levni-skills /tmp/levni-skills && mkdir -p .agents/skills && cp -R /tmp/levni-skills/skills/* .agents/skills/
+```
+
 The skills drive Levni, so give your agent Levni too:
 
 ```bash
 claude mcp add levni -- npx -y @levni/levni mcp
 ```
+
+In Codex: `codex mcp add levni -- npx -y @levni/levni mcp`.
 
 Other clients and the CLI: see the [Levni README](https://github.com/Levni-Dev/levni#quick-start).
 

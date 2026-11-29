@@ -1,0 +1,7 @@
+# Codex and ChatGPT app metadata (developers.openai.com/codex/skills). The skill itself is SKILL.md.
+interface:
+  display_name: "Levni Critique"
+  short_description: "Review a drawn picture or loop before anyone sees it"
+  icon_small: "./assets/levni-mark.svg"
+  brand_color: "#4B2FD6"
+  default_prompt: "Use $levni-critique to review this picture: apply the critic's fixes, run the eye checks, and give me a short keep, fixed, choice report."

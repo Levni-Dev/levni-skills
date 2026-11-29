@@ -1,0 +1,7 @@
+# Codex and ChatGPT app metadata (developers.openai.com/codex/skills). The skill itself is SKILL.md.
+interface:
+  display_name: "Levni Storyboard"
+  short_description: "Plan a short video as a drawn shot list, then a reel"
+  icon_small: "./assets/levni-mark.svg"
+  brand_color: "#4B2FD6"
+  default_prompt: "Use $levni-storyboard to plan this video as a storyboard sheet I can approve, then turn the shots into frames or a Levni reel."

@@ -1,0 +1,7 @@
+# Codex and ChatGPT app metadata (developers.openai.com/codex/skills). The skill itself is SKILL.md.
+interface:
+  display_name: "Levni Router"
+  short_description: "Route a design job to Levni's tool, or an open alternative"
+  icon_small: "./assets/levni-mark.svg"
+  brand_color: "#4B2FD6"
+  default_prompt: "Use $levni-router to find the right Levni tool and assets for this job, or tell me plainly which open tool does it if Levni does not."

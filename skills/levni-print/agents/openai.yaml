@@ -1,0 +1,7 @@
+# Codex and ChatGPT app metadata (developers.openai.com/codex/skills). The skill itself is SKILL.md.
+interface:
+  display_name: "Levni Print"
+  short_description: "Riso plates, print-ready posters and fold-up zines"
+  icon_small: "./assets/levni-mark.svg"
+  brand_color: "#4B2FD6"
+  default_prompt: "Use $levni-print to get this picture ready for print: plan the inks for the drums, keep small type on the dark plate, separate it and check the proof."

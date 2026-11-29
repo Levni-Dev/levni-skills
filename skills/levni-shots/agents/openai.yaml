@@ -1,0 +1,7 @@
+# Codex and ChatGPT app metadata (developers.openai.com/codex/skills). The skill itself is SKILL.md.
+interface:
+  display_name: "Levni Shots"
+  short_description: "Ready-made motion shots with your words and colours"
+  icon_small: "./assets/levni-mark.svg"
+  brand_color: "#4B2FD6"
+  default_prompt: "Use $levni-shots to pick a ready-made Levni shot for this, fill it with my words, drawing and colours, and render the loop."

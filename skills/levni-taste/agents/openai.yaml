@@ -1,0 +1,7 @@
+# Codex and ChatGPT app metadata (developers.openai.com/codex/skills). The skill itself is SKILL.md.
+interface:
+  display_name: "Levni Taste"
+  short_description: "Art direction and recipes for drawn assets"
+  icon_small: "./assets/levni-mark.svg"
+  brand_color: "#4B2FD6"
+  default_prompt: "Use $levni-taste to art-direct this asset with Levni: pick the recipe, draw it, read the critic and fix it before showing me."

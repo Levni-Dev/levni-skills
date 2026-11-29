@@ -1,0 +1,7 @@
+# Codex and ChatGPT app metadata (developers.openai.com/codex/skills). The skill itself is SKILL.md.
+interface:
+  display_name: "Levni Brand Kit"
+  short_description: "A consistent brand kit from a name, a brief or a website"
+  icon_small: "./assets/levni-mark.svg"
+  brand_color: "#4B2FD6"
+  default_prompt: "Use $levni-brand to make a first brand kit for this project: ask me the few questions you need, let me pick the mark, draft the board, then draw the kit."
