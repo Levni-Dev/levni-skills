@@ -21,14 +21,16 @@ One plugin brings everything: the Levni MCP server and all nine skills.
 
 ```bash
 claude plugin marketplace add Levni-Dev/levni-skills
-claude plugin install levni-skills@levni-skills
+claude plugin install levni@levni
 ```
 
 Then ask for what you need: "a blog cover about slow coffee", "a brand kit for Lale Studio", "a looping README banner". Restart Claude Code after installing so the MCP server starts.
 
+**Updates:** when a new `@levni/levni` is published on npm, a daily job here pins the plugin to it and raises its version. Turn on auto-update for the `levni` marketplace in `/plugin` → Marketplaces to get it without asking, or run `claude plugin marketplace update levni`.
+
 What the plugin runs and touches:
 
-- **MCP server:** `npx -y @levni/levni@0.6.0 mcp`, pinned to a published npm version. Needs Node.js 20 or newer; `ffmpeg` only for `.mp4`.
+- **MCP server:** `npx -y @levni/levni@0.6.0 mcp`, pinned to an exact published npm version, kept current by [a daily job](.github/workflows/bump-levni.yml). Needs Node.js 20 or newer; `ffmpeg` only for `.mp4`.
 - **Tools:** `route_design`, `scene_guide`, `list_props`, `show_props`, `render_scene`, `critique_scene`, `render_animation`, `render_board`, `render_poster`, `render_brand_kit`, `render_storyboard`, `render_print`, `render_shot`, `render_reel`, `render_promo` ([reference](https://levni.dev/mcp/)).
 - **Files:** writes only the paths you or the agent name with `out` / `out_dir`, relative to your project.
 - **Network:** none while drawing. Levni fetches one web page only when you give it a site URL (`render_brand_kit` or `render_promo` with `url`). No telemetry, no account, no API key.

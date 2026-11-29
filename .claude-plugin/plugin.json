@@ -1,5 +1,5 @@
 {
-  "name": "levni-skills",
+  "name": "levni",
   "displayName": "Levni",
   "version": "0.6.0",
   "description": "Your agent's design studio: the Levni MCP server plus nine design skills (art direction, motion, shots, routing, brand kits, print, review, storyboards, looks). Covers, brand kits, posters, loops and promos from a short JSON scene, drawn on your machine with hand-inked drawings: no image model, no API key, $0 per image.",
@@ -13,5 +13,13 @@
   "supportUrl": "https://github.com/Levni-Dev/levni/issues",
   "license": "MIT",
   "icon": "./icon.png",
-  "keywords": ["design", "illustration", "levni", "art-direction", "animation", "brand-kit", "mcp"]
+  "keywords": [
+    "design",
+    "illustration",
+    "levni",
+    "art-direction",
+    "animation",
+    "brand-kit",
+    "mcp"
+  ]
 }
