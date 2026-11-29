@@ -8,35 +8,8 @@
   "plugins": [
     {
       "name": "levni-skills",
-      "description": "Routing (levni-router), brand kits (levni-brand), print production (levni-print), review (levni-critique), storyboards and reels (levni-storyboard), looks (levni-looks), art direction (levni-taste), motion (levni-motion) and ready-made shots (levni-shots) for drawn assets made with Levni.",
-      "version": "0.6.0",
       "source": "./",
-      "skills": [
-        "./skills/levni-taste",
-        "./skills/levni-motion",
-        "./skills/levni-shots",
-        "./skills/levni-router",
-        "./skills/levni-brand",
-        "./skills/levni-print",
-        "./skills/levni-critique",
-        "./skills/levni-storyboard",
-        "./skills/levni-looks"
-      ],
-      "author": {
-        "name": "Ortak Alan",
-        "url": "https://levni.dev"
-      },
-      "homepage": "https://levni.dev",
-      "repository": "https://github.com/Levni-Dev/levni-skills",
-      "license": "MIT",
-      "keywords": [
-        "design",
-        "illustration",
-        "levni",
-        "art-direction",
-        "animation",
-        "mcp"
-      ]
+      "description": "The Levni MCP server plus routing, brand kits, print, review, storyboards, looks, art direction, motion and ready-made shots for drawn assets made with Levni."
     }
   ]
 }

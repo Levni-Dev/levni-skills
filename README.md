@@ -15,17 +15,33 @@ We are not an AI company. We just draw, and leave the source open.
 
 ## Install
 
-With the [skills CLI](https://github.com/vercel-labs/skills) (Node 22.20 or later), from your project:
+### Claude Code: the plugin (recommended)
 
-```bash
-npx skills add Levni-Dev/levni-skills
-```
-
-As a Claude Code plugin:
+One plugin brings everything: the Levni MCP server and all nine skills.
 
 ```bash
 claude plugin marketplace add Levni-Dev/levni-skills
 claude plugin install levni-skills@levni-skills
+```
+
+Then ask for what you need: "a blog cover about slow coffee", "a brand kit for Lale Studio", "a looping README banner". Restart Claude Code after installing so the MCP server starts.
+
+What the plugin runs and touches:
+
+- **MCP server:** `npx -y @levni/levni@0.6.0 mcp`, pinned to a published npm version. Needs Node.js 20 or newer; `ffmpeg` only for `.mp4`.
+- **Tools:** `route_design`, `scene_guide`, `list_props`, `show_props`, `render_scene`, `critique_scene`, `render_animation`, `render_board`, `render_poster`, `render_brand_kit`, `render_storyboard`, `render_print`, `render_shot`, `render_reel`, `render_promo` ([reference](https://levni.dev/mcp/)).
+- **Files:** writes only the paths you or the agent name with `out` / `out_dir`, relative to your project.
+- **Network:** none while drawing. Levni fetches one web page only when you give it a site URL (`render_brand_kit` or `render_promo` with `url`). No telemetry, no account, no API key.
+- **Optional Ghost tools** (`ghost_drafts`, `ghost_preview`, `ghost_apply`) appear only if you set `GHOST_ADMIN_API_URL` and `GHOST_ADMIN_API_KEY` yourself, and talk only to your own Ghost site.
+
+Already have Levni as a separate MCP server (`claude mcp add levni ...`)? Remove it with `claude mcp remove levni` so the tools are not listed twice.
+
+### Other agents
+
+With the [skills CLI](https://github.com/vercel-labs/skills) (Node 22.20 or later), from your project:
+
+```bash
+npx skills add Levni-Dev/levni-skills
 ```
 
 In Codex: copy (or symlink) the skill folders into `.agents/skills/` in your repository, or `~/.agents/skills/` for every project. Each skill carries `agents/openai.yaml`, so it shows in Codex with its name, a short description, the Levni mark and a starter prompt; mention one with `$levni-brand`.
@@ -34,15 +50,13 @@ In Codex: copy (or symlink) the skill folders into `.agents/skills/` in your rep
 git clone https://github.com/Levni-Dev/levni-skills /tmp/levni-skills && mkdir -p .agents/skills && cp -R /tmp/levni-skills/skills/* .agents/skills/
 ```
 
-The skills drive Levni, so give your agent Levni too:
+Without the plugin, give your agent Levni yourself:
 
 ```bash
 claude mcp add levni -- npx -y @levni/levni mcp
 ```
 
-In Codex: `codex mcp add levni -- npx -y @levni/levni mcp`.
-
-Other clients and the CLI: see the [Levni README](https://github.com/Levni-Dev/levni#quick-start).
+In Codex: `codex mcp add levni -- npx -y @levni/levni mcp`. Other clients and the CLI: see the [Levni README](https://github.com/Levni-Dev/levni#quick-start).
 
 ## Skills
 
