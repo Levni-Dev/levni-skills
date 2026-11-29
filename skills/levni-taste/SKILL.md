@@ -2,11 +2,11 @@
 name: levni-taste
 description: Art direction and ready recipes for drawn assets made with Levni, an MIT design engine (JSON scene to illustration). Use when the user says "make a cover", "blog cover", "OG image", "social card", "README banner", "YouTube thumbnail", "icon set", "favicon", "app icon", "sticker", "poster", "story", "hero illustration", "dither", "ASCII art", "isometric", "3D icon", "mesh gradient", "hand-drawn chart", or "it looks AI-made", or asks to review a Levni scene. Routes each asset kind to one of 16 recipe cards, applies hard house rules, and runs the render, critic, look, fix loop.
 license: MIT
-compatibility: Needs Levni (npx @levni/levni, or its MCP server) to render and read the critic. Written against Levni 0.4.0 and the 0.5 animate command.
+compatibility: Needs Levni (npx @levni/levni, or its MCP server) to render and read the critic. Written against Levni 0.4.0; the known gaps below were rechecked on 0.6.0.
 metadata:
   author: Ortak Alan
   version: "0.2.0"
-  levni: "0.4.0"
+  levni: "0.6.0"
 ---
 
 # Levni taste
@@ -72,7 +72,7 @@ To check a session's scene files automatically, see [references/hook.md](referen
 
 ## Known gaps
 
-- MCP `render_scene` and `critique_scene` use a 1200 x 673 canvas whatever the `format` (Levni 0.4.0). For `og`, `square`, `story`, `youtube` or `canvas`, use the CLI or `render()`.
+- On Levni 0.4.0, MCP `render_scene` and `critique_scene` used a 1200 x 673 canvas whatever the `format`; from 0.5.0 they draw and measure `og`, `square`, `story`, `youtube` and custom sizes on their own canvas. On 0.4.0, use the CLI or `render()` for those.
 - The critic does not see the `title` layer, and counts only some types as a focus (list in [references/critic.md](references/critic.md)).
 - It cannot judge meaning, clashes or readable text. That is step 7.
 

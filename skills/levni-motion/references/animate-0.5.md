@@ -1,12 +1,12 @@
-# `levni animate` (Levni 0.5.0)
+# `levni animate` (Levni 0.5.0 and newer)
 
-> **Status: built for 0.5.0, not on npm yet.** Levni 0.4.0 has no animate command, no `animate()` export and no `render_animation` MCP tool. Before you use this file, confirm the installed Levni has it:
+> **Status: in Levni 0.5.0 and newer** (on npm and in the MCP Registry). On an older Levni, check first:
 >
 > - CLI: `npx @levni/levni --help` lists `levni animate`;
 > - code: `import { animate } from '@levni/levni'` is not `undefined`;
 > - MCP: the tool list contains `render_animation`.
 >
-> If none of these is true, use the 0.4.0 frame loop in SKILL.md step 3.
+> If none of these is true, use the frame loop in SKILL.md step 3.
 
 This is the only file in this repository that describes the 0.5.0 API. The full reference is `docs/animate.md` in the Levni repo.
 
@@ -17,7 +17,7 @@ levni animate scene.json out.gif  [--frames 24] [--fps 12] [--boil 3] [--width 8
 levni animate scene.json out.webp [--frames 24] [--fps 12] [--boil 3] [--width 800] [--format og|square|story|youtube]
 ```
 
-- `out.gif` or `out.webp`: the extension picks the format. Nothing else is accepted.
+- `out.gif`, `out.webp` or `out.mp4` (MP4 needs ffmpeg): the extension picks the format.
 - `--frames`: frames per loop, 1 to 240, default 24. Frame `i` is drawn at `t = i / frames`, so `t = 1` is never drawn and the loop closes.
 - `--fps`: playback rate, default 12. GIF stores delays in 1/100 s, so 12 plays as 12.5.
 - `--boil N`: `N` crayon textures (2 to 8) take turns, about six changes a second, for a hand-drawn shimmer. `0` (default) keeps the paper steady. Boil roughly doubles a GIF's size.
